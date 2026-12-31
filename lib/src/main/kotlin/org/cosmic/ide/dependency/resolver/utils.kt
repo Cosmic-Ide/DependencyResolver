@@ -42,8 +42,14 @@ val xmlDeserializer: ObjectMapper = XmlMapper(JacksonXmlModule().apply {
 fun getArtifact(groupId: String, artifactId: String, version: String): Artifact? {
     val artifact = initHost(Artifact(groupId, artifactId, version)) ?: return null
 
-    val pom = artifact.getPOM()!!
-    artifact.extension = if (pom.packaging != null && pom.packaging != "bundle") pom.packaging else "jar"
+    val pom = artifact.getPOM() ?: return null
+
+    artifact.extension =
+        if (pom.packaging != null && pom.packaging != "bundle") {
+            pom.packaging
+        } else {
+            "jar"
+        }
 
     return artifact
 }
